@@ -36,10 +36,10 @@ Agents and Coordinator talk to each other through messaging between Claude Code 
 
 The [user guide](https://fabric.covino.partners/guida) shows these steps with diagrams.
 
-1. Install the plugin in Claude Code with:
+1. In the Claude Code terminal, install the plugin with this command, then confirm the prompts:
 
    ```
-   /plugin install covinoandpartners/asc-fabric-free
+   /plugin install asc-fabric-free --marketplace covinoandpartners/asc-fabric-free
    ```
 
 2. In the Coordinator repository, open Claude Code and write **"configure ASC"** (or ask to set up ASC): choose the "Coordinator" role and
