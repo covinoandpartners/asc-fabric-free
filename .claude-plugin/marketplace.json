@@ -1,0 +1,12 @@
+{
+  "name": "covino-partners",
+  "description": "Claude Code plugins by COVINO & Partners STP a r.l.",
+  "owner": { "name": "COVINO & Partners STP a r.l.", "email": "info@covino.partners" },
+  "plugins": [
+    {
+      "name": "asc-fabric-free",
+      "source": "./",
+      "description": "ASC Fabric Free: read-only census and registry of the software capabilities across your repositories."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "asc-fabric-free",
+  "displayName": "ASC Fabric Free",
+  "version": "1.0.0",
+  "description": "Census of the software capabilities of all your repositories, a registry with easy approval, registry completeness, reuse search in the registry, \"who uses this contract?\" and four HTML pages. Read-only: your code never leaves your repositories.",
+  "author": {
+    "name": "COVINO & Partners STP a r.l.",
+    "url": "https://fabric.covino.partners/"
+  },
+  "homepage": "https://fabric.covino.partners/guida",
+  "keywords": [
+    "capability",
+    "registry",
+    "reuse",
+    "multi-repository",
+    "audit",
+    "read-only"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

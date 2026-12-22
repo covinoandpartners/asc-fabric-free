@@ -1,0 +1,66 @@
+ASC Fabric Free - Free Use License
+Version 1.0 - December 2026
+
+Copyright (c) 2026 COVINO & Partners STP a r.l. All rights reserved.
+
+1. Definitions
+"Software" means ASC Fabric Free, including its scripts, instructions, documentation and every other file
+distributed with it, in any version. "Licensor" means COVINO & Partners STP a r.l. "You" means the person or
+the organization that installs or uses the Software.
+
+2. License grant
+The Licensor grants You a free-of-charge, non-exclusive, non-transferable, non-sublicensable license to
+install and use the Software, unmodified, for Your own internal purposes, including within Your organization
+and for its business.
+
+3. Permitted copies
+You may make only the copies of the Software that are needed to use it: the copies made when the Software is
+installed through the Claude Code plugin system or a plugin directory, the copies that the Software's own
+setup procedure places in Your repositories and on Your computers, and backup copies. Viewing the source code
+and forking the repository within GitHub, as allowed by the GitHub Terms of Service for public repositories,
+is permitted; a fork does not grant any right beyond those granted by this license.
+
+4. Restrictions
+Except as expressly permitted in sections 2 and 3, You may not:
+(a) modify, adapt, translate or create derivative works of the Software;
+(b) integrate or incorporate the Software, in whole or in part, into other software, products or services;
+(c) sell, resell, rent, lease, lend, sublicense, distribute, publish or otherwise make the Software available
+    to third parties, whether free of charge or for a fee;
+(d) copy the Software, in whole or in part;
+(e) remove or alter any copyright notice or this license.
+
+5. Ownership
+The Software is licensed, not sold. The Licensor retains all rights, title and interest in and to the
+Software, including all intellectual property rights. No right is granted by implication. This license does
+not grant any right to use the names, trademarks or logos of the Licensor or of ASC Fabric.
+
+6. Your data
+The Software runs on Your computers and does not send data to the Licensor. The Licensor claims no right over
+Your code or over the registers, pages and other outputs that You produce with the Software.
+
+7. No warranty
+The Software is provided "as is", without warranty of any kind, express or implied, including warranties of
+merchantability, fitness for a particular purpose and non-infringement.
+
+8. Limitation of liability
+To the maximum extent permitted by applicable law, the Licensor shall not be liable for any damages arising
+from the use of, or the inability to use, the Software, including direct, indirect, incidental, special or
+consequential damages and loss of data or profits. Nothing in this license excludes or limits any liability
+that cannot be excluded or limited under applicable law, including liability for wilful misconduct or gross
+negligence.
+
+9. Termination
+This license terminates automatically if You breach any of its terms. Upon termination You must stop using
+the Software and delete all copies in Your possession.
+
+10. Updates and support
+The Licensor has no obligation to provide updates, maintenance or support. Any update is governed by this
+license, unless it comes with a different license.
+
+11. Governing law and jurisdiction
+This license is governed by Italian law. The Court of Rome, Italy, has exclusive jurisdiction over any dispute
+arising from or relating to this license, without prejudice to any mandatory protection that consumers have
+under the law of their country of residence.
+
+12. Contact
+info@covino.partners
