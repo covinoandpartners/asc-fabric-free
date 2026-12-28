@@ -36,7 +36,7 @@ Agents and Coordinator talk to each other through messaging between Claude Code 
 
 The [user guide](https://fabric.covino.partners/guida) shows these steps with diagrams.
 
-1. In the Claude Code terminal, install the plugin with this command, then confirm the prompts:
+1. With git already installed (see Requirements), in the Claude Code terminal, install the plugin with this command, then confirm the prompts:
 
    ```
    /plugin install asc-fabric-free --marketplace covinoandpartners/asc-fabric-free
@@ -53,8 +53,10 @@ Claude Code cannot type for you.
 ## Requirements
 
 - Claude Code with Remote Control, on the same claude.ai account for all sessions.
+- **git, installed before the plugin**: Claude Code needs it to download the plugin. If it is missing on Windows, run
+  `winget install -e --id Git.Git` and open a new terminal.
 - Python 3 and git on the computer or Codespace of each repository. Nothing else to download: the script uses only the Python standard
-  library. If Python or git is missing, the setup tells you and, only if you say yes, installs it with the official command of your system.
+  library. If Python is missing, the setup tells you and, only if you say yes, installs it with the official command of your system.
 - One ASC system per claude.ai account: ASC Fabric Free does not run next to ASC Fabric (the full version) and never replaces or removes it.
   If it finds ASC Fabric in the repository or on the computer, the setup stops and changes nothing.
 

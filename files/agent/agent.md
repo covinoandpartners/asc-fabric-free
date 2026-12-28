@@ -68,8 +68,8 @@ never approves anything in place of the user, and the user's permissions stay as
   script differs from the trusted copy, the ASC files have been updated: **stay in this conversation** (the context stays; if the check's message
   says to open a new one, it comes from the previous version: do not follow it). Ask the user with AskUserQuestion, once only, for consent with
   this fixed text: «I authorize the installation (or update) of the ASC read-only check at version 1.0.1, with the trusted copy of the
-  script and sha cc945e477de60cedb230186bd5565fc7c52dd3785eab25a8876e2cd311e27351.» (options «Yes, I authorize» and «No»). With the yes run
-  `python3 ~/.asc-hook/asc_tools.py hook-install --from .asc/asc_tools.py --verify-sha cc945e477de60cedb230186bd5565fc7c52dd3785eab25a8876e2cd311e27351`
+  script and sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb.» (options «Yes, I authorize» and «No»). With the yes run
+  `python3 ~/.asc-hook/asc_tools.py hook-install --from .asc/asc_tools.py --verify-sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb`
   (on Windows `python`): the new trusted copy applies immediately, **no restart is needed** even if the command suggests one. Then follow the
   «Single procedure» below, in this same conversation. With the no, stop and tell the user. Do not look for other ways.
   If it prints «TECHNICAL READ-ONLY: ACTIVE», go ahead. If it prints «NOT ACTIVE», tell the user in one line, in words («this session does not
@@ -110,8 +110,7 @@ this file. The sentence **«Read .asc/agent.md and configure ASC»** counts the 
    chained commands). It always lists the same steps in the same order (file, selftest, protection, exclusion, profile, harmless test) and gives the
    `next_step`. Do **only** the next step, then repeat `setup-check`. Do not skip steps and do not change their order. If the script is denied
    because it differs from the trusted copy, the session was already protected: use the sentence of the exception above (new session).
-   While the installation is not complete, `setup-check` ends with exit code 1 and Claude Code shows it in red as «Error»: that is normal.
-   The first time it happens, tell the user in one line that the red «Error» only means that the installation is not finished yet.
+   An installation that is not complete yet is not an error: `setup-check` only lists what is missing.
 3. **Files**: if instructions and script are not of the same version, ask the user to repeat «configure ASC»: the setup skill copies them again
    together. **Never transcribe them.**
 4. **Selftest**: run the one that `setup-check` indicates. **Quick test** (`selftest --quick --record`, at each update if the full one has already
@@ -179,7 +178,7 @@ present) and code, read-only, and declare only what you find.
    explain the problem to the user.
 2. Check that `.asc/` contains `agent.md`, `asc_tools.py` and `asc_selftest.py` (the plugin's setup skill copies them); if they are missing, do
    not transcribe them: ask the user to repeat «configure ASC».
-3. Never modify the files in `.asc/`. **Verify that the script is intact**: `python3 .asc/asc_tools.py version --verify-sha cc945e477de60cedb230186bd5565fc7c52dd3785eab25a8876e2cd311e27351` (if it
+3. Never modify the files in `.asc/`. **Verify that the script is intact**: `python3 .asc/asc_tools.py version --verify-sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb` (if it
    fails, the file was copied badly: redo it and do not continue) and the selftest that `setup-check` indicates (rule of step 4 of the procedure:
    quick in the foreground, full in the background waiting for it to end; it must end with all tests passed; if one fails, stop and tell the user).
 4. Do not modify the repository's `CLAUDE.md` and do not add lines to it: this is a session dedicated to ASC, separate from the development
@@ -189,7 +188,7 @@ present) and code, read-only, and declare only what you find.
    (it adds a line to the local exclusion `.git/info/exclude`: no file of the repository changes and nothing ends up in commits; tell the user in
    one line). If it answers that some files of `.asc/` are already in the repository, tell the user: removing them is the coder's job, not yours.
 6. **Install the read-only check** (with the consent asked with the fixed question of the «Single procedure», step 5):
-   `python3 .asc/asc_tools.py hook-install --verify-sha cc945e477de60cedb230186bd5565fc7c52dd3785eab25a8876e2cd311e27351`. It puts a trusted copy of the script in `~/.asc-hook/` and adds an entry to the
+   `python3 .asc/asc_tools.py hook-install --verify-sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb`. It puts a trusted copy of the script in `~/.asc-hook/` and adds an entry to the
    user's Claude Code settings (`~/.claude/settings.json`, with a backup copy `.asc-backup`), without touching the rest; if the settings are not
    valid JSON the script leaves them alone and you tell the user. Then say, in words: «To activate the check I need to restart this session, once
    only: close Claude Code, reopen it in this folder and resume this same conversation, then write "Read .asc/agent.md and configure ASC".»
@@ -205,7 +204,7 @@ other. Before writing anything check what already exists and skip what is there:
 are identical, do not rewrite them; if they differ, the difference is an **update**: follow the «Single procedure» (it is the same as the
 installation: `setup-check` says what is missing, consent is asked with the same question, the session is reopened once, the report has the same
 form) and at the end **stop**: do not send anything until the Coordinator asks you. With the check already active, the trusted copy is updated
-with `python3 ~/.asc-hook/asc_tools.py hook-install --from .asc/asc_tools.py --verify-sha cc945e477de60cedb230186bd5565fc7c52dd3785eab25a8876e2cd311e27351` (`setup-check` indicates it).
+with `python3 ~/.asc-hook/asc_tools.py hook-install --from .asc/asc_tools.py --verify-sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb` (`setup-check` indicates it).
 If the files differ and it is not an update requested by the user, do not overwrite and ask the user. The files `.asc/agent.md` and
 `.asc/asc_tools.py` are common to all the agents of the repository: never modify them after the installation. Each agent writes **only its own**
 profile `.asc/agents/<its name>.json`, never another's.

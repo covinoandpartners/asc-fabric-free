@@ -167,6 +167,12 @@ def _prove_free(run, check, git, tmp, me, skipped):
     (hf_ / "asc_tools.py").write_text(Path(me).read_text())
     rc3_, _o, e3_ = run(["hook-install"], env=envf_)
     check("H2 a trusted copy of ASC Fabric Free is updated as before", rc3_ == 0, e3_)
+    se_ = tmp / "free-setup-check"
+    se_.mkdir()
+    rcs_, outs_, _e = run(["setup-check", "--coordinator", "--root", str(se_)])
+    rcb_, outb_, _e = run(["setup-check", "--coordinator", "--root", str(se_), "--brief"])
+    check("H3 setup-check on an unfinished installation only lists the missing steps, without an error code",
+          rcs_ == 0 and rcb_ == 0 and '"full": false' in outs_ and "installation to complete" in outb_, outs_ + outb_)
     # ---- F. protocol reduced to the census
     vm = lambda m: run(["validate-message", "-"], inp=json.dumps(m))
     check("F1 census request (protocol 2 and 1) valid", vm(_free_msg())[0] == 0 and vm({k_: v_ for k_, v_ in _free_msg().items() if k_ != "protocol_version"})[0] == 0)

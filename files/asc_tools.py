@@ -2469,9 +2469,9 @@ def cmd_setup_check(a):
         print("next step: " + r["next_step"])
         if r.get("consent"):
             print("consent (fixed text to ask with AskUserQuestion): " + r["consent"])
-        return 0 if r["full"] else 1
+        return 0
     print(json.dumps(r, ensure_ascii=False, indent=1))
-    return 0 if r["full"] else 1
+    return 0
 
 
 def cmd_setup_mark(a):
@@ -2652,7 +2652,7 @@ FULL_BASE_VERSION = "2.20.0"
 SITE_URL = "https://fabric.covino.partners/"
 
 
-SELFTEST_SHA = "b534e1bb9f452016cb2f17ddfa7e47f00ba3fe179c3e3690022d3b09a5aac752"
+SELFTEST_SHA = "b45f99f9241cc74d7019ab287b80ee7fe184782a518ea72a38c29fb9cca7e5ba"
 
 
 FULL_PRESENT_MSG = ("ASC Fabric (the full version) is already installed on this computer: its read-only check is in the same folder "
