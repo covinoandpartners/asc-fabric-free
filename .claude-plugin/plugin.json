@@ -1,7 +1,7 @@
 {
   "name": "asc-fabric-free",
   "displayName": "ASC Fabric Free",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Census of the software capabilities of all your repositories, a registry with easy approval, registry completeness, reuse search in the registry, \"who uses this contract?\" and four HTML pages. Read-only: your code never leaves your repositories.",
   "author": {
     "name": "COVINO & Partners STP a r.l.",
