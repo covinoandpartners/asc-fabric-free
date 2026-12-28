@@ -147,6 +147,26 @@ def _prove_free_rapide(run, check, git, tmp, me):
 
 def _prove_free(run, check, git, tmp, me, skipped):
     """Tests of the parts specific to ASC Fabric Free (full test)."""
+    # ---- H. 1.0.1: the read-only check of ASC Fabric (full version) on the same computer is never replaced or removed
+    keep_ = ("PATH", "LANG", "LC_ALL", "LC_CTYPE", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "WINDIR", "PATHEXT", "COMSPEC")
+    hf_ = tmp / "hh-full"
+    hf_.mkdir()
+    full_ = 'TOOLS_VERSION = "2.20.0"\n\n\ndef cmd_hook(a):\n    return 0\n'
+    (hf_ / "asc_tools.py").write_text(full_)
+    sf_ = tmp / "settings-full.json"
+    s0_ = json.dumps({"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 " + str(hf_ / "asc_tools.py") + " hook"}]}]}})
+    sf_.write_text(s0_)
+    envf_ = {k_: os.environ[k_] for k_ in keep_ if k_ in os.environ}
+    envf_.update(ASC_HOOK_HOME=str(hf_), ASC_SETTINGS=str(sf_), ASC_EXCHANGE=str(tmp / "exch"), HOME=str(tmp / "home"),
+                 USERPROFILE=str(tmp / "home"), PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+    rc1_, _o, e1_ = run(["hook-install"], env=envf_)
+    rc2_, _o, e2_ = run(["hook-uninstall"], env=envf_)
+    check("H1 the read-only check of ASC Fabric (full version) already on the computer: hook-install and hook-uninstall refuse and touch nothing",
+          rc1_ == 1 and rc2_ == 1 and "ASC Fabric (the full version)" in e1_ and "ASC Fabric (the full version)" in e2_
+          and (hf_ / "asc_tools.py").read_text() == full_ and sf_.read_text() == s0_, e1_ + e2_)
+    (hf_ / "asc_tools.py").write_text(Path(me).read_text())
+    rc3_, _o, e3_ = run(["hook-install"], env=envf_)
+    check("H2 a trusted copy of ASC Fabric Free is updated as before", rc3_ == 0, e3_)
     # ---- F. protocol reduced to the census
     vm = lambda m: run(["validate-message", "-"], inp=json.dumps(m))
     check("F1 census request (protocol 2 and 1) valid", vm(_free_msg())[0] == 0 and vm({k_: v_ for k_, v_ in _free_msg().items() if k_ != "protocol_version"})[0] == 0)
