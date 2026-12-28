@@ -20,8 +20,8 @@ through the fixed question in the instructions.
 Run the checks with commands that do not fail when something is missing, so that Claude Code does not show a red «Error» for a normal
 situation. If Claude Code still shows a red «Error» for a check, tell the user in one line that it is part of the check and not a problem.
 
-1. **Git repository**: `git rev-parse --show-toplevel` must print the folder you are in. If not, tell the user and stop.
-2. **Python and git**: `python3 --version || python --version || echo "python: missing"` and `git --version || echo "git: missing"`.
+1. **Python and git** (always first, the next check needs git): `python3 --version || python --version || echo "python: missing"` and
+   `git --version || echo "git: missing"`.
    If one of them is missing, tell the user in one line, then ask with AskUserQuestion, once: «Python (or git) is missing on this computer.
    Shall I install it?», with the options «Yes, install it» and «No». With «Yes», run the official command for the system, one at a time:
    - Windows: `winget install -e --id Python.Python.3.12` for Python, `winget install -e --id Git.Git` for git;
@@ -29,6 +29,7 @@ situation. If Claude Code still shows a red «Error» for a check, tell the user
    - Linux and Codespaces with `apt`: `sudo apt-get install -y python3 git`; on other systems tell the user what to install, and stop.
    After installing, a new terminal is needed: tell the user «Close Claude Code, open a new terminal in this folder, run `claude --continue`
    and write: configure ASC», and stop here. With «No», or if the command fails, explain in one line why ASC needs it and stop.
+2. **Git repository**: `git rev-parse --show-toplevel` must print the folder you are in. If not, tell the user and stop.
 3. **ASC Fabric (the full version) already present**: ASC Fabric Free never replaces or removes ASC Fabric, and only one ASC system can run on
    the same account. Check, with `grep -c 'PRODUCT_NAME = "ASC Fabric Free"' <file> || true` and `head -1 <file>`:
    - in this repository, `.asc/asc_tools.py`, `scripts/asc_tools.py`, `.asc/agent.md` and `CLAUDE.md`, if they exist;
