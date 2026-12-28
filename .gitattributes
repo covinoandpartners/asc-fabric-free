@@ -1,0 +1,5 @@
+# ASC Fabric Free: keep LF line endings on every computer.
+# The scripts check the sha256 fingerprints of these files, which depend on the exact bytes,
+# so Git must not convert them to Windows line endings (core.autocrlf=true).
+* text=auto eol=lf
+*.png binary

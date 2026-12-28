@@ -4,7 +4,7 @@
 software capabilities of all the repositories in your system and keeps them in a single registry, read-only. Your code never leaves your
 repositories or your Claude subscription.
 
-Version 1.0.0, derived from ASC Fabric 2.20.0. Published by COVINO & Partners STP a r.l.
+Version 1.0.1, derived from ASC Fabric 2.20.0. Published by COVINO & Partners STP a r.l.
 
 **User guide:** [fabric.covino.partners/guida](https://fabric.covino.partners/guida): how the pieces fit together, how to install the Coordinator and the agents, and what to ask every
 day, with diagrams.
@@ -36,7 +36,7 @@ Agents and Coordinator talk to each other through messaging between Claude Code 
 
 The [user guide](https://fabric.covino.partners/guida) shows these steps with diagrams.
 
-1. In the Claude Code terminal, install the plugin with this command, then confirm the prompts:
+1. With git already installed (see Requirements), in the Claude Code terminal, install the plugin with this command, then confirm the prompts:
 
    ```
    /plugin install asc-fabric-free --marketplace covinoandpartners/asc-fabric-free
@@ -53,7 +53,12 @@ Claude Code cannot type for you.
 ## Requirements
 
 - Claude Code with Remote Control, on the same claude.ai account for all sessions.
-- Python 3 and git on the computer or Codespace of each repository. Nothing to download: the script uses only the Python standard library.
+- **git, installed before the plugin**: Claude Code needs it to download the plugin. If it is missing on Windows, run
+  `winget install -e --id Git.Git` and open a new terminal.
+- Python 3 and git on the computer or Codespace of each repository. Nothing else to download: the script uses only the Python standard
+  library. If Python is missing, the setup tells you and, only if you say yes, installs it with the official command of your system.
+- One ASC system per claude.ai account: ASC Fabric Free does not run next to ASC Fabric (the full version) and never replaces or removes it.
+  If it finds ASC Fabric in the repository or on the computer, the setup stops and changes nothing.
 
 ## What the plugin runs, writes and sends
 
@@ -64,6 +69,8 @@ For transparency, this is everything the plugin does on your computer.
   messages, compute the registry, its completeness and the pages, and check that the repositories stay untouched.
 - **Read-only** git commands on your repositories (`git status`, `git log`, `git diff`, `git ls-files`, `git rev-parse`...). No commit, push,
   pull, fetch or clone.
+- Only if Python or git is missing and you say yes: the official installer of your system (`winget` on Windows, `xcode-select --install` on
+  macOS, `sudo apt-get install` on Linux and Codespaces).
 
 **Writes**
 - Local agent: the `.asc/` folder of the repository (instructions, scripts, the agent profile, the setup state `asc-state.json`) and one line

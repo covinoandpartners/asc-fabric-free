@@ -77,7 +77,7 @@ def _force_utf8_streams():
             pass
 
 
-TOOLS_VERSION = "1.0.0"
+TOOLS_VERSION = "1.0.1"
 
 
 PROJECT_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
@@ -1196,8 +1196,10 @@ def cmd_hook_install(a):
     if "def cmd_hook(" not in src.read_text(encoding="utf-8", errors="replace"):
         return fail(["the file is not an ASC script with the per-session check (version too old)"])
     hh = hook_home()
-    hh.mkdir(parents=True, exist_ok=True)
     dst = hh / "asc_tools.py"
+    if _full_protection(dst):
+        return fail([FULL_PRESENT_MSG])
+    hh.mkdir(parents=True, exist_ok=True)
     if dst.resolve() != src:
         tmp = hh / ".asc_tools.py.new"
         shutil.copyfile(src, tmp)
@@ -1232,6 +1234,8 @@ def cmd_hook_install(a):
 
 
 def cmd_hook_uninstall(a):
+    if _full_protection(hook_home() / "asc_tools.py"):
+        return fail([FULL_PRESENT_MSG])
     sp = _default_settings()
     if not sp.exists():
         print("no settings: nothing to remove")
@@ -2465,9 +2469,9 @@ def cmd_setup_check(a):
         print("next step: " + r["next_step"])
         if r.get("consent"):
             print("consent (fixed text to ask with AskUserQuestion): " + r["consent"])
-        return 0 if r["full"] else 1
+        return 0
     print(json.dumps(r, ensure_ascii=False, indent=1))
-    return 0 if r["full"] else 1
+    return 0
 
 
 def cmd_setup_mark(a):
@@ -2648,7 +2652,21 @@ FULL_BASE_VERSION = "2.20.0"
 SITE_URL = "https://fabric.covino.partners/"
 
 
-SELFTEST_SHA = "5ba5ed02ac972c2bc78bfd812e80bd6f0309ae4f3f9b1ca6ac1a18ec65a5e614"
+SELFTEST_SHA = "b45f99f9241cc74d7019ab287b80ee7fe184782a518ea72a38c29fb9cca7e5ba"
+
+
+FULL_PRESENT_MSG = ("ASC Fabric (the full version) is already installed on this computer: its read-only check is in the same folder "
+                    "(~/.asc-hook). ASC Fabric Free does not replace or remove it. Only one ASC system can run on the same account: "
+                    "stop the installation and tell the user.")
+
+
+def _full_protection(dst):
+    """True if the trusted copy of the read-only check belongs to ASC Fabric (the full version): the Free never replaces or removes it."""
+    try:
+        t = dst.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    return "def cmd_hook(" in t and f'PRODUCT_NAME = "{PRODUCT_NAME}"' not in t
 
 
 def view_completeness(root, generated):
