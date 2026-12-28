@@ -4,7 +4,7 @@
 software capabilities of all the repositories in your system and keeps them in a single registry, read-only. Your code never leaves your
 repositories or your Claude subscription.
 
-Version 1.0.1, derived from ASC Fabric 2.20.0. Published by COVINO & Partners STP a r.l.
+Version 1.0.2, derived from ASC Fabric 2.20.0. Published by COVINO & Partners STP a r.l.
 
 **User guide:** [fabric.covino.partners/guida](https://fabric.covino.partners/guida): how the pieces fit together, how to install the Coordinator and the agents, and what to ask every
 day, with diagrams.
@@ -36,19 +36,46 @@ Agents and Coordinator talk to each other through messaging between Claude Code 
 
 The [user guide](https://fabric.covino.partners/guida) shows these steps with diagrams.
 
-1. With git already installed (see Requirements), in the Claude Code terminal, install the plugin with this command, then confirm the prompts:
+| Part | Where you can run it |
+|---|---|
+| Coordinator | Claude Code in a **terminal** |
+| Local agents | Claude Code in a terminal **or** in the **graphical interface** (the Claude Code panel in VS Code) |
 
-   ```
-   /plugin install asc-fabric-free --marketplace covinoandpartners/asc-fabric-free
-   ```
+1. With git already installed (see Requirements), install the plugin, in the way you work:
 
-2. In the Coordinator repository, open Claude Code and write **"configure ASC"** (or ask to set up ASC): choose the "Coordinator" role and
-   follow the questions.
+   - **Terminal**: write this command and confirm the prompts:
+
+     ```
+     /plugin install asc-fabric-free --marketplace covinoandpartners/asc-fabric-free
+     ```
+
+   - **Graphical interface** (local agents): see the next section.
+
+2. In the Coordinator repository, in a terminal, open Claude Code and write **"configure ASC"** (or ask to set up ASC): choose the
+   "Coordinator" role and follow the questions.
 3. In each repository of your system, open a Claude Code session dedicated to ASC, write **"configure ASC"** and choose "Local agent".
 4. Go back to the Coordinator: it asks which agents to include in the census and prepares the registry and the pages.
 
-Setup is guided step by step: you do not need to type commands. The only lines you type yourself are `/rename` and `/remote-control`, which
-Claude Code cannot type for you.
+Setup is guided step by step. The only commands you type yourself are `/rename` and `/remote-control`, which Claude Code cannot type for you.
+
+## Local agent from the graphical interface (no terminal)
+
+Tested with local agents in a GitHub Codespace.
+
+1. In VS Code, open the Extensions view, search **Claude Code** and install the extension published by **Anthropic**.
+2. Open a file, click the orange Claude icon at the top right and sign in with the **same claude.ai account** used by the Coordinator.
+3. In the message box, ask Claude to install the plugin, and approve the request if one appears:
+
+   ```
+   Install this plugin for me: /plugin install asc-fabric-free --marketplace covinoandpartners/asc-fabric-free
+   ```
+
+4. Write `/reload-plugins`, then `/asc-fabric-free:setup`. Choose **Local agent** and answer the questions by clicking.
+5. When ASC asks for the restart, press **F1** and choose **Developer: Reload Window**. The conversation comes back (if not, reopen it from
+   the history, the clock icon). Then write `Read .asc/agent.md and configure ASC`.
+6. At the end write `/rename <agent name>`, then `/remote-control`, then `done`.
+
+Keep that conversation open: it is the agent. For your normal work on the code, open another tab (**F1**, **Claude Code: Open in New Tab**).
 
 ## Requirements
 

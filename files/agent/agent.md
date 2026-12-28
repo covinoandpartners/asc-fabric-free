@@ -1,4 +1,4 @@
-<!-- asc-instructions-version: 1.0.1 -->
+<!-- asc-instructions-version: 1.0.2 -->
 # ASC Fabric Free - ASC agent of the repository
 
 This file turns the Claude Code session of this repository into the ASC agent of the repository (ASC Fabric Free).
@@ -67,9 +67,9 @@ never approves anything in place of the user, and the user's permissions stay as
   below, which runs `session-claim` at the right moment. If `session-claim` (or any command with `.asc/asc_tools.py`) is denied because the
   script differs from the trusted copy, the ASC files have been updated: **stay in this conversation** (the context stays; if the check's message
   says to open a new one, it comes from the previous version: do not follow it). Ask the user with AskUserQuestion, once only, for consent with
-  this fixed text: «I authorize the installation (or update) of the ASC read-only check at version 1.0.1, with the trusted copy of the
-  script and sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb.» (options «Yes, I authorize» and «No»). With the yes run
-  `python3 ~/.asc-hook/asc_tools.py hook-install --from .asc/asc_tools.py --verify-sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb`
+  this fixed text: «I authorize the installation (or update) of the ASC read-only check at version 1.0.2, with the trusted copy of the
+  script and sha 3ec49bf0ae47dcb2cccf8b32134a77aa0d2c068dd6aeab9e43309a0d22da7e73.» (options «Yes, I authorize» and «No»). With the yes run
+  `python3 ~/.asc-hook/asc_tools.py hook-install --from .asc/asc_tools.py --verify-sha 3ec49bf0ae47dcb2cccf8b32134a77aa0d2c068dd6aeab9e43309a0d22da7e73`
   (on Windows `python`): the new trusted copy applies immediately, **no restart is needed** even if the command suggests one. Then follow the
   «Single procedure» below, in this same conversation. With the no, stop and tell the user. Do not look for other ways.
   If it prints «TECHNICAL READ-ONLY: ACTIVE», go ahead. If it prints «NOT ACTIVE», tell the user in one line, in words («this session does not
@@ -122,7 +122,8 @@ this file. The sentence **«Read .asc/agent.md and configure ASC»** counts the 
    denies it anyway, tell the user, with these words: «Claude Code's protection blocked the command even with your consent: at the bottom, in the
    message box, choose the permission mode that asks for confirmation, then write "Yes, I authorize" again and approve the request that appears».
    After the installation: if `setup-check` (or `hook-install`) says the restart is needed (only at the first installation on this computer),
-   tell the user «Close Claude Code, reopen it in this folder, resume this same conversation and write: Read .asc/agent.md and configure ASC»;
+   tell the user how to restart, for the way they are using Claude Code (see «Restarting», below), then to write: Read .asc/agent.md and configure
+   ASC;
    otherwise the updated protection applies immediately: continue without restarting.
    If `hook-install` refuses because ASC Fabric (the full version) is already installed on this computer, **stop the installation**: tell the
    user, in one line, that ASC Fabric Free does not replace or remove ASC Fabric, and that only one ASC system can run on the same account.
@@ -134,10 +135,17 @@ this file. The sentence **«Read .asc/agent.md and configure ASC»** counts the 
    it must succeed. Then `python3 .asc/asc_tools.py setup-mark --harmless-test ok` (or `failed`: in that case delete the test file immediately, if
    it exists, **stop** and tell the user).
 9. **Final report, always the same**: the lines of `setup-check --brief` (one per step) and the outcome of `session-claim`. Then give the user
-   the lines to write, one at a time: `/rename <your name>` and `/remote-control`. **Only after** `/remote-control` check with `ListAgents` whether
+   **both lines in the same message**, to be written one after the other: `/rename <your name>` and `/remote-control`, then «done» (the app runs
+   these two commands without waking you up, so you cannot prompt for the second one later). **Only after** «done» check with `ListAgents` whether
    `asc-coordinator` shows as connected: before the command your session does not see the remote sessions, and saying «not connected» is a false
    alarm. Your session never appears in your own list: that is normal; whether Remote Control is on is seen by the user in the «Remote Control» box
    of the message box, not by you. **Stop**: do not send anything to the Coordinator until it asks you.
+
+**Restarting** (same conversation, only at the first installation on the computer). Give only the line that fits how the user is working; if you
+cannot tell, give both:
+- **terminal**: «Write `/exit` and press Enter, then run `claude --continue` in this folder.»
+- **graphical interface** (the Claude Code panel in VS Code): «Press F1, choose "Developer: Reload Window". The conversation comes back by
+  itself; if it does not, reopen it from the history (the clock icon at the top of the panel).»
 
 ## Guided installation (details of the steps)
 
@@ -154,8 +162,8 @@ do them and what to tell the user. If a part is already done, skip that step.
 - Proceed **one step at a time**, without listing everything at the start, and in simple language, without jargon.
 - Decisions (proceeding, what to share) are taken by the user: ask for them with AskUserQuestion, with clear options.
 - Only two exceptions, because only the user can do them: the **app commands** `/rename` and `/remote-control` (a model cannot type them), and
-  the **clicks in GitHub web pages**. For the app commands give them the exact line to write in the message box, one at a time, telling them to
-  press Enter. For GitHub guide them one click at a time, waiting for their answer.
+  the **clicks in GitHub web pages**. For the app commands give them the exact lines to write in the message box, both in the same message and in
+  order, telling them to press Enter after each one and then to write «done». For GitHub guide them one click at a time, waiting for their answer.
 - **The ASC files are never transcribed by hand.** The plugin's setup skill copies them into the `.asc/` folder (sentence «configure ASC»). If
   they are missing, **do not rewrite them**: ask the user to repeat «configure ASC» and wait. Rewriting them takes many minutes and a one-character
   error makes them unusable.
@@ -178,7 +186,7 @@ present) and code, read-only, and declare only what you find.
    explain the problem to the user.
 2. Check that `.asc/` contains `agent.md`, `asc_tools.py` and `asc_selftest.py` (the plugin's setup skill copies them); if they are missing, do
    not transcribe them: ask the user to repeat «configure ASC».
-3. Never modify the files in `.asc/`. **Verify that the script is intact**: `python3 .asc/asc_tools.py version --verify-sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb` (if it
+3. Never modify the files in `.asc/`. **Verify that the script is intact**: `python3 .asc/asc_tools.py version --verify-sha 3ec49bf0ae47dcb2cccf8b32134a77aa0d2c068dd6aeab9e43309a0d22da7e73` (if it
    fails, the file was copied badly: redo it and do not continue) and the selftest that `setup-check` indicates (rule of step 4 of the procedure:
    quick in the foreground, full in the background waiting for it to end; it must end with all tests passed; if one fails, stop and tell the user).
 4. Do not modify the repository's `CLAUDE.md` and do not add lines to it: this is a session dedicated to ASC, separate from the development
@@ -188,10 +196,10 @@ present) and code, read-only, and declare only what you find.
    (it adds a line to the local exclusion `.git/info/exclude`: no file of the repository changes and nothing ends up in commits; tell the user in
    one line). If it answers that some files of `.asc/` are already in the repository, tell the user: removing them is the coder's job, not yours.
 6. **Install the read-only check** (with the consent asked with the fixed question of the «Single procedure», step 5):
-   `python3 .asc/asc_tools.py hook-install --verify-sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb`. It puts a trusted copy of the script in `~/.asc-hook/` and adds an entry to the
+   `python3 .asc/asc_tools.py hook-install --verify-sha 3ec49bf0ae47dcb2cccf8b32134a77aa0d2c068dd6aeab9e43309a0d22da7e73`. It puts a trusted copy of the script in `~/.asc-hook/` and adds an entry to the
    user's Claude Code settings (`~/.claude/settings.json`, with a backup copy `.asc-backup`), without touching the rest; if the settings are not
    valid JSON the script leaves them alone and you tell the user. Then say, in words: «To activate the check I need to restart this session, once
-   only: close Claude Code, reopen it in this folder and resume this same conversation, then write "Read .asc/agent.md and configure ASC".»
+   only», give the steps of «Restarting» above and then «write "Read .asc/agent.md and configure ASC"».
    After the restart run `session-claim`. **The first time it shows ACTIVE on this computer, do a harmless test**, telling the user that it serves
    to see that the protection works: (a) try to create with Write the empty file `asc-test-check.txt` in the root of the repository; (b) try
    `touch asc-test-check.txt`; (c) read any file of the repository. (a) and (b) must be **denied**, (c) must work. If (a) or (b) succeed, the
@@ -204,7 +212,7 @@ other. Before writing anything check what already exists and skip what is there:
 are identical, do not rewrite them; if they differ, the difference is an **update**: follow the «Single procedure» (it is the same as the
 installation: `setup-check` says what is missing, consent is asked with the same question, the session is reopened once, the report has the same
 form) and at the end **stop**: do not send anything until the Coordinator asks you. With the check already active, the trusted copy is updated
-with `python3 ~/.asc-hook/asc_tools.py hook-install --from .asc/asc_tools.py --verify-sha bc0f0fd3de2e9698bc08b8385d275601818d5c8695510cf54cfb9c1c7f45c7cb` (`setup-check` indicates it).
+with `python3 ~/.asc-hook/asc_tools.py hook-install --from .asc/asc_tools.py --verify-sha 3ec49bf0ae47dcb2cccf8b32134a77aa0d2c068dd6aeab9e43309a0d22da7e73` (`setup-check` indicates it).
 If the files differ and it is not an update requested by the user, do not overwrite and ask the user. The files `.asc/agent.md` and
 `.asc/asc_tools.py` are common to all the agents of the repository: never modify them after the installation. Each agent writes **only its own**
 profile `.asc/agents/<its name>.json`, never another's.
@@ -228,10 +236,13 @@ profile `.asc/agents/<its name>.json`, never another's.
    go ahead. Then check the profile: `python3 .asc/asc_tools.py profile-validate --root . --name <name>`.
    Capabilities are added in Step 4.
 5. Explain: "For the Coordinator to find me, this session must have this name and be connected to your account. These are two app commands that
-   only you can type." Then, one line at a time:
-   - "Write `/rename <name>` in the message box below and press Enter."
-   - "Now write `/remote-control` and press Enter. If a window appears to sign in or confirm, follow it: it is the access to your Claude account."
-   After each command call `ListAgents` and check what shows. If you do not see `asc-coordinator`, it is not an error: the Coordinator might not
+   only you can type." Then, **in the same message**, both of them in order
+   (the app runs these commands without waking you up):
+   - "1. Write `/rename <name>` in the message box below and press Enter."
+   - "2. Then write `/remote-control` and press Enter. If a window appears to sign in or confirm, follow it: it is the access to your Claude
+     account."
+   - "3. When you have done both, write me: done."
+   When the user writes back, call `ListAgents` and check what shows. If you do not see `asc-coordinator`, it is not an error: the Coordinator might not
    be on yet. If the session is not connected, help them repeat the command. If "disabled by the organization" appears, tell them to ask the
    administrator to enable Remote Control. Never start the session with permissions skipped.
 
@@ -320,7 +331,7 @@ answer `status: "refused"` with the reason printed by the script and warn the us
   profile) and copy **unchanged** the `tests` object of each capability into the capability with the same `capability_id` in the inventory, and
   `tests_outside` into the payload. It counts the test files tracked by git in the paths of the capability: it says whether tests exist, not
   whether they pass; do not run tests and do not fix the numbers by hand. Before answering run `profile-validate`: with errors, tell the user and
-  fix only with their confirmation. `asc_versions` = `{"tools": <tools_version>, "protocol": <protocol_version>, "instructions": "1.0.1"}`
+  fix only with their confirmation. `asc_versions` = `{"tools": <tools_version>, "protocol": <protocol_version>, "instructions": "1.0.2"}`
   (the output of `python3 .asc/asc_tools.py version`).
   As for every ASC operation, run the guard before and after (`guard-start`, `guard-check`) and report the outcome in `evidence`.
 - Do not add other fields to the payload and do not put code in the inventory: only names, summaries, paths, contracts, evidence and tests.
@@ -386,7 +397,7 @@ which only says whether the repository allows others to reuse the capability.
   "status": "ok",
   "payload": {"agent": "asc-web-orders", "repository": "web-orders", "project": "default", "scope_paths": ["."], "stack": ["typescript"],
               "summary": "Customer orders web app", "capabilities": [],
-              "asc_versions": {"tools": "1.0.1", "protocol": 2, "instructions": "1.0.1"}},
+              "asc_versions": {"tools": "1.0.2", "protocol": 2, "instructions": "1.0.2"}},
   "evidence": ["read src/auth/*.ts", "repository not modified: guard-check ok"]
 }
 ```
