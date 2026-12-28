@@ -77,7 +77,7 @@ def _force_utf8_streams():
             pass
 
 
-TOOLS_VERSION = "1.0.1"
+TOOLS_VERSION = "1.0.2"
 
 
 PROJECT_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")

@@ -5,7 +5,7 @@ description: Installs or updates ASC Fabric Free in this repository. Asks for th
 
 # Set up ASC Fabric Free
 
-You install (or update) ASC Fabric Free 1.0.1 in the open repository, together with the user. Talk to the user in plain
+You install (or update) ASC Fabric Free 1.0.2 in the open repository, together with the user. Talk to the user in plain
 words, in the language they use with you; the ASC files and their fixed texts are in English. The user is not a technician: you run the commands yourself, after saying in one
 line what you are about to do; Claude Code's permission prompts are the user's confirmation.
 
@@ -28,7 +28,8 @@ situation. If Claude Code still shows a red «Error» for a check, tell the user
    - macOS: `xcode-select --install` (it installs git and Python; a window opens and the user confirms it there);
    - Linux and Codespaces with `apt`: `sudo apt-get install -y python3 git`; on other systems tell the user what to install, and stop.
    After installing, a new terminal is needed: tell the user «Close Claude Code, open a new terminal in this folder, run `claude --continue`
-   and write: configure ASC», and stop here. With «No», or if the command fails, explain in one line why ASC needs it and stop.
+   and write: configure ASC» (in the Claude Code panel of VS Code: «Close VS Code, open it again, reopen this conversation and write:
+   configure ASC»), and stop here. With «No», or if the command fails, explain in one line why ASC needs it and stop.
 2. **Git repository**: `git rev-parse --show-toplevel` must print the folder you are in. If not, tell the user and stop.
 3. **ASC Fabric (the full version) already present**: ASC Fabric Free never replaces or removes ASC Fabric, and only one ASC system can run on
    the same account. Check, with `grep -c 'PRODUCT_NAME = "ASC Fabric Free"' <file> || true` and `head -1 <file>`:
@@ -64,7 +65,7 @@ them with `cp`, one command per file (on Windows write paths with forward slashe
 Before copying, look at what is already there:
 - if the files are already there and identical (`cmp`), do not copy them: say so in one line and go to step 4;
 - if they are there but different, it is an **update**: ask the user with AskUserQuestion, once, «Shall I copy the ASC Fabric Free
-  1.0.1 files in place of the ones that are there now?» (options «Yes, copy» and «No»);
+  1.0.2 files in place of the ones that are there now?» (options «Yes, copy» and «No»);
 - **Coordinator**: if the root holds a `CLAUDE.md` that is not an ASC file (its first lines do not contain `asc-instructions-version`), **do
   not overwrite it**: explain to the user that the Coordinator goes in a dedicated repository, with its own `CLAUDE.md`, and ask whether to
   use a new repository. Stop until the user decides;
